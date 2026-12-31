@@ -1591,7 +1591,7 @@ const GAME_URL='https://red-freegames.github.io/15byou-kaiju/';
 function shareText(){
   const m=state.monster,o=m.origin,r=recordText();
   const base=/^https?:/.test(location.protocol)?urlBase():GAME_URL;
-  return `15秒で最強の怪獣を作った🦖\n「${m.epi}${m.name}」脅威度${m.threat}\n由来：${o.year}年、${o.place}で${o.phrase}『${o.base}』から誕生\n必殺技：${m.skills.map(i=>SK[i].n).join('／')}${r?'\n戦績：'+r:''}\nきみの怪獣は勝てる？\n#15秒怪獣\n${base}`;
+  return `15秒で最強の怪獣を作った🦖\n「${m.epi}${m.name}」脅威度${m.threat}\n由来：${o.year}年、${o.place}で${o.phrase}『${o.base}』から誕生\n必殺技：${m.skills.map(i=>SK[i].n).join('／')}${r?'\n戦績：'+r:''}\nきみの怪獣は勝てる？\n#15秒怪獣 #REDFREEGAMES\n${base}`;
 }
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function wrapText(g,text,x,y,maxW,lh){let line='',yy=y;for(const ch of text){if(g.measureText(line+ch).width>maxW&&line){g.fillText(line,x,yy);line=ch;yy+=lh;}else line+=ch;}if(line)g.fillText(line,x,yy);return yy;}
